@@ -10,6 +10,14 @@ This repository is linked to a [v0](https://v0.app) project. You can continue de
 
 ## Getting Started
 
+Create a `.env` file from the example before running the app:
+
+```bash
+cp .env.example .env
+```
+
+Update `.env` with your Supabase project values.
+
 First, run the development server:
 
 ```bash
