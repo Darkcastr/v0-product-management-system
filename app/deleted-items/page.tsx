@@ -18,7 +18,7 @@ export default async function DeletedItemsPage() {
     redirect('/auth/login')
   }
 
-  return (
+  return (q
     <>
       <AppHeader />
       <main className="flex-1 p-6">
