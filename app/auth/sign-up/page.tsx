@@ -21,9 +21,20 @@ export default function Page() {
   const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
 
-  const getRedirectUrl = () =>
-    process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ??
-    `${window.location.origin}/auth/callback`
+  const getRedirectUrl = () => {
+    // Try to use explicitly set env var first (for production/custom setups)
+    if (process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL) {
+      return process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL
+    }
+    
+    // Fallback to current origin for development
+    if (typeof window !== 'undefined') {
+      return `${window.location.origin}/auth/callback`
+    }
+    
+    // Fallback for SSR context (shouldn't reach here in signup page)
+    return 'http://localhost:3000/auth/callback'
+  }
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault()
