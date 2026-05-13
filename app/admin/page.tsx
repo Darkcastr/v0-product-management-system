@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
-import { AppHeader } from '@/components/app-header'
+import { AppLayout } from '@/components/app-layout'
 
 export const metadata = {
   title: 'Admin',
@@ -19,12 +19,11 @@ export default async function AdminPage() {
   }
 
   return (
-    <>
-      <AppHeader />
-      <main className="flex-1 p-6">
+    <AppLayout>
+      <div className="p-6">
         <h1 className="text-3xl font-bold">Admin</h1>
         <p className="mt-4 text-gray-600">Coming soon</p>
-      </main>
-    </>
+      </div>
+    </AppLayout>
   )
 }

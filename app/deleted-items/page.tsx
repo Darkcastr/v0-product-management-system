@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
-import { AppHeader } from '@/components/app-header'
+import { AppLayout } from '@/components/app-layout'
 
 export const metadata = {
   title: 'Deleted Items',
@@ -18,13 +18,12 @@ export default async function DeletedItemsPage() {
     redirect('/auth/login')
   }
 
-  return (q
-    <>
-      <AppHeader />
-      <main className="flex-1 p-6">
+  return (
+    <AppLayout>
+      <div className="p-6">
         <h1 className="text-3xl font-bold">Deleted Items</h1>
         <p className="mt-4 text-gray-600">Coming soon</p>
-      </main>
-    </>
+      </div>
+    </AppLayout>
   )
 }

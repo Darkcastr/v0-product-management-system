@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
-import { AppHeader } from '@/components/app-header'
+import { AppLayout } from '@/components/app-layout'
 import { Button } from '@/components/ui/button'
 import {
   Table,
@@ -40,10 +40,8 @@ export default async function ProductsPage() {
   }
 
   return (
-    <>
-      <AppHeader />
-      <main className="flex-1">
-        <div className="space-y-6 p-4 md:p-6">
+    <AppLayout>
+      <div className="space-y-6 p-4 md:p-6">
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-bold tracking-tight">Products</h1>
@@ -104,7 +102,6 @@ export default async function ProductsPage() {
             </Table>
           </div>
         </div>
-      </main>
-    </>
-  )
+      </AppLayout>
+    )
 }
